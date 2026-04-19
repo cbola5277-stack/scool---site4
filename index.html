@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>مدرسة الأنبا تكلا هيمانوت للشمامسة</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>نتائج مدرسة الأنبا تكلا</title>
+
+<style>
+body{
+margin:0;
+font-family:Cairo, Arial;
+direction:rtl;
+overflow-x:hidden;
+color:#000;
+}
+
+/* 🌟 خلفية احترافية متحركة */
+body::before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+background:linear-gradient(120deg,#87CEEB,#1e90ff,#e0f7ff,#87CEFA);
+animation:bg 12s linear infinite;
+z-index:-1;
+}
+
+@keyframes bg{
+0%{transform:translate(-25%,-25%) rotate(0deg);}
+100%{transform:translate(-25%,-25%) rotate(360deg);}
+}
+
+/* Header */
+.header{
+text-align:center;
+padding:25px;
+}
+
+.header img{
+width:120px;
+}
+
+.title{
+font-size:28px;
+font-weight:bold;
+color:#0b3d91;
+}
+
+/* Cards */
+.container{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:20px;
+padding:20px;
+}
+
+.card{
+background:#fff;
+width:320px;
+border-radius:18px;
+padding:15px;
+box-shadow:0 20px 40px rgba(0,0,0,0.25);
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.card img{
+width:100%;
+border-radius:12px;
+}
+
+input{
+width:90%;
+padding:10px;
+margin-top:10px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+button{
+width:95%;
+padding:10px;
+margin-top:10px;
+border:none;
+border-radius:8px;
+background:#0b3d91;
+color:#fff;
+cursor:pointer;
+font-size:15px;
+}
+
+button:hover{
+background:#062a66;
+}
+
+/* اسم الطالب */
+.name{
+font-weight:bold;
+font-size:18px;
+color:#0b3d91;
+margin:10px 0;
+border-bottom:2px solid #eee;
+padding-bottom:5px;
+}
+
+/* جدول */
+table{
+width:100%;
+margin-top:10px;
+border-collapse:collapse;
+font-weight:bold;
+}
+
+td,th{
+border:1px solid #ddd;
+padding:8px;
+text-align:center;
+}
+
+th{
+background:#0b3d91;
+color:#fff;
+}
+
+.result{
+margin-top:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+<img src="https://www.image2url.com/r2/default/images/1776377629741-c7bb2b9d-2593-422e-a33c-bb33eb7bbb47.jpg">
+<div class="title">مدرسة الأنبا تكلا هيمانوت للشمامسة</div>
+</div>
+
+<div class="container">
+
+<!-- 🟦 الشيت 1 -->
+<div class="card">
+<img src="https://www.image2url.com/r2/default/images/1776434364930-0bfe7ec2-783f-4fe5-9fdf-7f310a382bdd.png">
+<h3>خدمة ابتدائي بنين أ</h3>
+
+<input id="id1" placeholder="ادخل الكود">
+<button onclick="get1()">عرض النتيجة</button>
+
+<div id="res1" class="result"></div>
+</div>
+
+<!-- 🟦 الشيت 2 -->
+<div class="card">
+<img src="https://www.image2url.com/r2/default/images/1776434411774-1cd6524c-624f-474b-bc7f-770cbd84ea6c.png">
+<h3>خدمة ابتدائي بنين ب</h3>
+
+<input id="id2" placeholder="ادخل الكود">
+<button onclick="get2()">عرض النتيجة</button>
+
+<div id="res2" class="result"></div>
+</div>
+
+<!-- 🟦 الشيت 3 -->
+<div class="card">
+<img src="https://www.image2url.com/r2/default/images/1776434457295-96b53417-02c9-4611-93fb-0d81de6a3735.png">
+<h3>إعدادي وثانوي</h3>
+
+<input id="id3" placeholder="ادخل الكود">
+<button onclick="get3()">عرض النتيجة</button>
+
+<div id="res3" class="result"></div>
+</div>
+
+</div>
+
+<script>
+
+const API1 = "PUT_LINK_1";
+const API2 = "PUT_LINK_2";
+const API3 = "https://script.google.com/macros/s/AKfycbw7oi5QESPBj0eB3DrNiVn9h5w92sPgQVpietp310nbPYctU2wCED2o1pXtCcmRG2jWNg/exec";
+
+/* 🟦 شيت 1 */
+function get1(){
+let id=document.getElementById("id1").value;
+
+fetch(API1+"?id="+id)
+.then(r=>r.json())
+.then(d=>{
+if(d.error){
+res1.innerHTML="❌ خطأ";
+return;
+}
+
+res1.innerHTML=`
+<div class="name">👤 ${d.name}</div>
+<table>
+<tr><td>الدرجة</td><td>${d.result}</td></tr>
+<tr><td>الترتيب</td><td>${d.rank}</td></tr>
+<tr><td>المرحلة</td><td>${d.stage}</td></tr>
+</table>`;
+});
+}
+
+/* 🟦 شيت 2 */
+function get2(){
+let id=document.getElementById("id2").value;
+
+fetch(API2+"?id="+id)
+.then(r=>r.json())
+.then(d=>{
+if(d.error){
+res2.innerHTML="❌ خطأ";
+return;
+}
+
+res2.innerHTML=`
+<div class="name">👤 ${d.name}</div>
+<table>
+<tr><td>طقس</td><td>${d.taqs}</td></tr>
+<tr><td>قبطي</td><td>${d.qebti}</td></tr>
+<tr><td>اجبية</td><td>${d.agbia}</td></tr>
+<tr><td>الحان</td><td>${d.alhan}</td></tr>
+<tr><td>حضور</td><td>${d.hodor}</td></tr>
+<tr><td>سلوك</td><td>${d.solok}</td></tr>
+<tr><td>تسبحة</td><td>${d.tasbeha}</td></tr>
+<tr><td><b>المجموع</b></td><td><b>${d.total}</b></td></tr>
+<tr><td>الترتيب</td><td>${d.rank}</td></tr>
+</table>`;
+});
+}
+
+/* 🟦 شيت 3 */
+function get3(){
+let id=document.getElementById("id3").value;
+
+fetch(API3+"?id="+id)
+.then(r=>r.json())
+.then(d=>{
+if(d.error){
+res3.innerHTML="❌ خطأ";
+return;
+}
+
+res3.innerHTML=`
+<div class="name">👤 ${d.name}</div>
+<table>
+<tr><td>طقس</td><td>${d.taqs}</td></tr>
+<tr><td>قبطي</td><td>${d.qebti}</td></tr>
+<tr><td>اجبية</td><td>${d.agbia}</td></tr>
+<tr><td>الحان</td><td>${d.alhan}</td></tr>
+<tr><td>حضور</td><td>${d.hodor}</td></tr>
+<tr><td>سلوك</td><td>${d.solok}</td></tr>
+<tr><td>تسبحة</td><td>${d.tasbeha}</td></tr>
+<tr><td><b>المجموع</b></td><td><b>${d.total}</b></td></tr>
+<tr><td>الترتيب</td><td>${d.rank}</td></tr>
+</table>`;
+});
+}
+
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
